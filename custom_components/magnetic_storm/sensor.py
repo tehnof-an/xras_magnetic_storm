@@ -4,7 +4,7 @@ import re
 from datetime import timedelta
 
 import aiohttp
-import async_timeout
+from asyncio import timeout as _async_timeout
 
 from homeassistant.helpers.entity import Entity
 from homeassistant.components.sensor import SensorEntity
@@ -124,7 +124,7 @@ class MagneticStormSensor(SensorEntity):
         session = async_get_clientsession(self.hass)
 
         try:
-            async with async_timeout.timeout(10):
+            async with _async_timeout(10):
                 response = await session.get(url)
                 data = await response.json()
 
